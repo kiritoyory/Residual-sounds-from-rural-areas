@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>墟境余音 — 初始关卡垂直切片</title>
+  <link rel="stylesheet" href="styles.css?v=art-assets">
+</head>
+<body>
+  <main id="game">
+    <canvas id="gameCanvas" width="1280" height="720" aria-label="墟境余音灰壳回廊"></canvas>
+    <div class="top-ui">
+      <section class="status-panel">
+        <div class="character-name"><i id="characterSigil"></i><span id="characterName">艾瑟 · 观测学者</span></div>
+        <div class="meter"><span>肉身</span><b><i id="bodyMeter"></i></b></div>
+        <div class="meter mind"><span>识值</span><b><i id="mindMeter"></i></b></div>
+      </section>
+      <section class="area-title"><span id="areaLabel">灰壳回廊</span><small id="objective">抵达前方的稳定锚点</small></section>
+      <section id="bossPanel" class="boss-panel" hidden>
+        <span id="bossName"></span>
+        <b><i id="bossMeter"></i></b>
+      </section>
+      <button id="menuButton" type="button" aria-label="暂停">Ⅱ</button>
+    </div>
+    <div id="dialogue" class="dialogue" hidden>
+      <img id="dialoguePortrait" alt="" hidden>
+      <div class="dialogue-copy">
+        <span id="dialogueSpeaker"></span><p id="dialogueText"></p><small>J · 继续</small>
+      </div>
+    </div>
+    <div id="choicePanel" class="choice-panel">
+      <div class="game-title"><span>《</span><h1>墟境余音</h1><span>》</span></div>
+      <p class="opening">在消融的废墟里，先找回属于自己的声音。</p>
+      <div class="character-options">
+        <button id="chooseAether" type="button" class="character-option scholar-option">
+          <div class="option-figure aether-figure"><img id="aetherPortrait" src="assets/actors/aether.png" alt="艾瑟角色立绘"></div>
+          <div class="option-copy"><small>观测学者</small><strong>艾瑟</strong><p>残页解读 · 幻象拆解 · 逻辑推演</p></div>
+        </button>
+        <button id="chooseIrene" type="button" class="character-option irene-option">
+          <div class="option-figure irene-figure"><img id="irenePortrait" src="assets/actors/irene.png" alt="伊琳角色立绘"></div>
+          <div class="option-copy"><small>迷途旅人</small><strong>伊琳</strong><p>危险直觉 · 共鸣聆听 · 虚影步</p></div>
+        </button>
+      </div>
+      <div class="key-hints"><span>A / D 移动</span><span>W / SPACE 跳跃</span><span>NPC 接触对话 · J 重听</span><span>K 专属能力</span></div>
+    </div>
+    <div id="pausePanel" class="pause-panel" hidden>
+      <section><small>暂歇于余音中</small><h2>暂停</h2><button id="resumeButton" type="button">继续旅途</button><button id="returnButton" type="button">重回选人</button></section>
+    </div>
+    <div id="endingPanel" class="ending-panel" hidden>
+      <section><small>灰壳回廊 · 旅途片段</small><h2>余音未曾落定</h2><p id="endingText"></p><button id="againButton" type="button">重回墟境</button></section>
+    </div>
+  </main>
+  <script src="game.js?v=gameplay-refresh"></script>
+</body>
+</html>
